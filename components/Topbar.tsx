@@ -1,3 +1,5 @@
+"use client"
+
 import { useMemo, useState } from "react";
 import { Menu, X, LogOut, PersonStanding, UserPen } from "lucide-react";
 import { menus, teacherMenus } from "@/utils";

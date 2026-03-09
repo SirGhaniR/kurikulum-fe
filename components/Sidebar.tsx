@@ -5,15 +5,16 @@ import { menus, teacherMenus } from "../utils";
 import { LogOut } from "lucide-react";
 // import { useLogout } from "@/Hooks/useLogout";
 import { logo } from "@/assets";
-// import { User } from "../types";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { User } from "@/types";
 
 export default function Sidebar(
-    // { user }: { user: User }
+    { user }: { user: User }
 ) {
     // const { mutate: logout, isPending } = useLogout();
-    // const location = useLocation();
+    const location = usePathname();
     const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
 
     useEffect(() => {
@@ -22,17 +23,16 @@ export default function Sidebar(
         return () => window.removeEventListener("resize", handler);
     }, []);
 
-    // const role = useMemo(() => {
-    //     if (!user?.role?.length) return null;
-    //     return user.role[0].name.toLowerCase();
-    // }, [user]);
+    const role = useMemo(() => {
+        if (!user?.role?.length) return null;
+        return user.role[0].name.toLowerCase();
+    }, [user]);
 
     const sidebarMenus = useMemo(() => {
-        return teacherMenus;
-        // if (role === "teacher") return teacherMenus;
-        // if (role === "curricullum") return menus;
-        // return [];
-    }, [teacherMenus]);
+        if (role === "teacher") return teacherMenus;
+        if (role === "curricullum") return menus;
+        return [];
+    }, [role]);
 
     return (
         <aside
@@ -55,7 +55,7 @@ export default function Sidebar(
                     <Link
                         key={menu.path}
                         href={menu.path}
-                        className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location.pathname === menu.path
+                        className={`flex items-center gap-3 px-3 py-2 rounded-md transition ${location === menu.path
                             ? "bg-sky-600"
                             : "hover:bg-slate-700"
                             }`}

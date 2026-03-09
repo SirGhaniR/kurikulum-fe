@@ -8,6 +8,8 @@ import {
     Building2,
 } from "lucide-react";
 
+export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL
+
 export function fortmatTime(ms: number) {
     const totalSeconds = Math.max(0, Math.floor(ms / 1000));
     const hours = Math.floor(totalSeconds / 3600);
