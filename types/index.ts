@@ -23,7 +23,7 @@ export type ExamState = {
 }
 
 export type AuthState = {
-    user: User | null;
+    user: TypeProps | null;
     access_token: string | null;
     refresh_token: string | null;
     setAuth: (user: User, access_token: string, refresh_token: string) => void;
@@ -58,13 +58,13 @@ export interface TypeProps {
     username: string;
     email: string;
     address: string;
-    contact: string;
-    contact_emergency: string;
-    teacher_detail?: {
-        address: string;
-        contact: string;
-        contact_emergency?: string;
-    }
+    // contact: string;
+    // contact_emergency: string;
+    // teacher_detail?: {
+    //     address: string;
+    //     contact: string;
+    //     contact_emergency?: string;
+    // }
     role: RoleType[]
 }
 
@@ -127,4 +127,128 @@ export interface Score {
     name: string;
     score: number;
     ranking: number;
+}
+
+
+export interface UploadImagePayload {
+    id: number;
+    name: string;
+    path_url: File | null | string
+}
+
+export interface PayloadDetail {
+    title?: string;
+    started_at?: string;
+    ended_at?: string;
+    studentId: number | string;
+    examId: number | string;
+}
+
+export interface UploadImageResultPayload {
+    id: number;
+    name: string;
+    path_url: string,
+    teacher?: string;
+}
+
+export interface DailyExamListForStudentProps {
+    id: number;
+    title: string;
+    status?: string;
+    exam_type: string;
+    subject: string;
+    code: string;
+    class_room: string;
+    started_at: string;
+    ended_at: string;
+    daily_test_questions: number;
+}
+
+export interface DailyDetailExamProps {
+    data: DailyExamListProps;
+}
+
+export interface DailyExamListProps {
+    id: number | string;
+    status?: string;
+    subject_id: number;
+    title: string;
+    class_room_id: number;
+    duration_minutes: number;
+    exam_type: string;
+    token?: string;
+    started_at: string;
+    ended_at: string;
+    class_room?: {
+        id: number;
+        name: string;
+    };
+    subject?: {
+        id: number;
+        name: string;
+        code: string;
+    };
+    teacher?: {
+        id: number;
+        name: string;
+    }
+    start_time?: string;
+    end_time?: string;
+    teacher_name?: string;
+    daily_test_questions?: {
+        daily_test_question_answear_student?: object;
+        id: number;
+        question_text: string;
+        question_type: string;
+        score_weight: number;
+        daily_test_question_option?: {
+            id?: number;
+            option?: string;
+            label?: string;
+            option_label?: string;
+            is_correct?: boolean;
+        }[]
+    }[];
+    participants?: {
+        id: number;
+        name?: string;
+        participan_answers?: {
+            id?: number;
+            daily_test_id?: number;
+            daily_test_question_id?: number;
+            participan_answers?: ParticapanAnswer[];
+        }[]
+    }[]
+}
+
+export interface ParticapanAnswer {
+    id?: number;
+    answer_text?: string;
+    is_correct?: boolean;
+    score?: number;
+    question?: {
+        id?: number;
+        question_text?: string;
+        score_weight?: number;
+    }
+}
+
+
+export interface DailyExamDwetailsResponse {
+    data: DailyExamListProps
+}
+
+export interface DailyExamResponse {
+    data: DailyExamListProps[]
+}
+
+export interface DailyExamPayload {
+    id: string;
+    subject_id: number;
+    title: string;
+    class_room_id: number;
+    duration_minutes: number;
+    exam_type: string;
+    started_at: string;
+    ended_at: string;
 }

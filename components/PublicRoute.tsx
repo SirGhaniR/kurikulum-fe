@@ -9,8 +9,9 @@ export default function PublicRoute({ children }: { children: React.ReactNode })
     const token = useAuthStore((s) => s.access_token);
     const router = useRouter();
 
+
     useEffect(() => {
-        if (!token) {
+        if (!!token) {
             router.replace("/dashboard");
         }
     }, [token]);
