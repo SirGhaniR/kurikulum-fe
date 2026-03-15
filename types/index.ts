@@ -1,5 +1,134 @@
 import { ReactNode } from "react";
 
+export interface CPtypeProps {
+    id?: number;
+    code?: string;
+    description?: string;
+    grade?: string;
+    subject?:
+    {
+        id?: number;
+        name?: string;
+        code?: string;
+        description?: string;
+    }
+    teacher:
+    {
+        id: number;
+        name: string;
+    },
+}
+
+export interface ModuleSubmissionProps {
+    id: number;
+    phase: string;
+    subject_id: number;
+    title: string;
+    meeting_range: number;
+    total_hours: number;
+    sub_subject_name: string;
+    consentrasion: string;
+    prerequisite: string;
+    class_room_id: number;
+    class: string;
+    subject: string;
+}
+
+export interface MaterialsProps {
+    id: number;
+    learning_session_id: number;
+    description: string;
+}
+
+export interface ActivityProps {
+    id: number;
+    learning_session_id: number;
+    activity_type: string;
+    description: string;
+}
+
+export interface LearningObjectiveProps {
+    id: number;
+    learning_session_id: number;
+    description: string;
+}
+
+export interface LearningSessionProps {
+    id: number;
+    module_id: number;
+    duration: number;
+    title: string;
+    atp?: LearningObjectiveProps[],
+    materials?: MaterialsProps[],
+    activity?: ActivityProps[],
+}
+
+export interface LearningSessionResponse {
+    data: LearningSessionProps[]
+}
+
+export interface CpProps {
+    id: number;
+    module_id: number;
+    description: string;
+}
+
+export interface ModulPropsResponse {
+    data: ModulProps[]
+}
+
+export interface ModulProps {
+    class_room: {
+        id: number;
+        name: string;
+    },
+    consentrasion: string;
+    sub_subject_name: string;
+    class_room_id: number;
+    id: number;
+    meeting_range: number;
+    phase: string;
+    prerequisite?: string;
+    school_name: string;
+    subject: {
+        code: string;
+        description: string;
+        name: string;
+    };
+    name: string;
+    subject_id: number;
+    teacher: {
+        email: string;
+        id: number
+        name: string;
+        username: string;
+    }
+    title: string;
+    total_hours: number;
+    user_id: number;
+    cp: CpProps[],
+    sesi?: LearningSessionProps[],
+}
+
+export interface CPResponse {
+    data: CPtypeProps[];
+}
+
+export interface SubjectClassAssign {
+    id: number;
+    subject_id: number;
+    subject: {
+        id: number;
+        name: string;
+        code: string;
+    },
+    class: {
+        id: number;
+        name: string;
+    }
+}
+
+
 interface ListQuestion {
     id: number;
     question: string;

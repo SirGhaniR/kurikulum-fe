@@ -67,7 +67,7 @@ export const dayHelper: Record<string, string> = {
     "saturday": "Sabtu"
 }
 
-export const dayLabel: any = [
+export const dayLabel: unknown = [
     {
         value: "senin",
         label: "Senin"
@@ -94,3 +94,26 @@ export const dayLabel: any = [
     },
 ]
 
+type Schedule = {
+    subject: { name: string, id: number };
+    class: { name: string; id: number };
+};
+
+export function getDistinctClassSubject(data: Schedule[]) {
+    const map = new Map();
+
+    data.forEach((item) => {
+        const key = `${item.class.name}-${item.class.id}-${item.subject.name}-${item.subject.id}`;
+
+        if (!map.has(key)) {
+            map.set(key, {
+                class: item.class.name,
+                subject: item.subject.name,
+                subject_id: item.subject.id,
+                class_id: item.class.id
+            });
+        }
+    });
+
+    return Array.from(map.values());
+}
