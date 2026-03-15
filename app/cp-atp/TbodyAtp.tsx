@@ -1,9 +1,22 @@
 import Modal from '@/components/Modal';
-import { LearningObjectiveProps, LearningSessionProps } from '@/types';
+import { ActivityProps, LearningObjectiveProps, LearningSessionProps, MaterialsProps } from '@/types';
 import JoditEditor from 'jodit-react';
 import { Delete, Edit, Plus } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { useDestroyLearningSession, useStoreLearningSession, useUpdateLearningSession } from './-mutation';
+import {
+    useDestroyActivity,
+    useDestroyLearningObjective,
+    useDestroyLearningSession,
+    useDestroyMaterial,
+    useStoreActivity,
+    useStoreLearningObjective,
+    useStoreLearningSession,
+    useStoreMaterial,
+    useUpdateActivity,
+    useUpdateLearningObjective,
+    useUpdateLearningSession,
+    useUpdateMaterial
+} from './-mutation';
 import { AxiosError } from 'axios';
 import ConfirmDeleteModal from '@/components/ConfirmDeleteModal';
 
@@ -38,12 +51,39 @@ const TbodyAtp = ({
     const [formSessionLearningShow, setFormSessionLearningShow] = useState(false)
     const [deleteSessionLearningShow, setDeleteSessionLearningShow] = useState(false)
     const [dataIdSessionLearningWillDeleted, setDataIdSessionLearningWillDeleted] = useState(0);
-
     const [learningSession, setLearningSession] = useState<LearningSessionProps>({
         id: 0,
         module_id: item?.id,
         title: '',
         duration: 0
+    })
+
+    const [formLearningObjectiveShow, setFormLearningObjectiveShow] = useState(false)
+    const [deleteLearningObjectiveShow, setDeleteLearningObjectiveShow] = useState(false)
+    const [dataIdLearningObjectiveWillDeleted, setDataIdLearningObjectiveWillDeleted] = useState(0);
+    const [learningObjective, setLearningObjective] = useState<LearningObjectiveProps>({
+        id: 0,
+        learning_session_id: 0,
+        description: ''
+    })
+
+    const [formMaterialsShow, setFormMaterialShow] = useState(false)
+    const [deleteMaterialShow, setDeleteMaterialShow] = useState(false)
+    const [dataIdMaterialWillDeleted, setDataIdMaterialWillDeleted] = useState(0);
+    const [materials, setMaterials] = useState<MaterialsProps>({
+        id: 0,
+        learning_session_id: 0,
+        description: ''
+    })
+
+    const [formActivityShow, setFormActivityShow] = useState(false)
+    const [activityDeleteConfirmShow, setActivityDeleteConfirmShow] = useState(false)
+    const [dataIdActivityWillDeleted, setDataIdActivityWillDeleted] = useState(0);
+    const [activity, setActivity] = useState<ActivityProps>({
+        id: 0,
+        learning_session_id: 0,
+        activity_type: '',
+        description: ''
     })
 
     const config = useMemo(
@@ -64,12 +104,12 @@ const TbodyAtp = ({
     const handleSuccess = () => {
         setDeleteSessionLearningShow(false)
         setFormSessionLearningShow(false)
-        setLearningSession({
-            id: 0,
-            module_id: item?.id,
-            title: '',
-            duration: 0
-        })
+        setFormLearningObjectiveShow(false)
+        setDeleteLearningObjectiveShow(false)
+        setFormMaterialShow(false)
+        setDeleteMaterialShow(false)
+        setFormActivityShow(false)
+        setActivityDeleteConfirmShow(false)
     };
     const editor = useRef(null);
 
@@ -79,6 +119,28 @@ const TbodyAtp = ({
     } = useStoreLearningSession(handleSuccess);
     const { mutate: deleteLearningSession } = useDestroyLearningSession(handleSuccess)
     const { mutate: updateLearningSession } = useUpdateLearningSession(handleSuccess)
+
+    const {
+        mutate: submissionLearningObejctive,
+        error: errorLearningObjective
+    } = useStoreLearningObjective(handleSuccess);
+    const { mutate: deleteLearningObejctive } = useDestroyLearningObjective(handleSuccess)
+    const { mutate: updateLearningObejctive } = useUpdateLearningObjective(handleSuccess)
+
+    const {
+        mutate: mutateMaterials,
+        error: errorMaterials
+    } = useStoreMaterial(handleSuccess);
+    const { mutate: deleteMaterial } = useDestroyMaterial(handleSuccess)
+    const { mutate: updateMaterial } = useUpdateMaterial(handleSuccess)
+
+    const {
+        mutate: mutateActivity,
+        error: errorActivity
+    } = useStoreActivity(handleSuccess);
+    const { mutate: deleteActivity } = useDestroyActivity(handleSuccess)
+    const { mutate: updateActivity } = useUpdateActivity(handleSuccess)
+
 
     return (
         <tbody>
@@ -112,6 +174,42 @@ const TbodyAtp = ({
                         onCancel={() => setDeleteSessionLearningShow(false)}
                         onConfirm={() => {
                             deleteLearningSession(String(dataIdSessionLearningWillDeleted))
+                        }}
+                        loading={false}
+                    />
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <ConfirmDeleteModal
+                        isOpen={deleteLearningObjectiveShow}
+                        onCancel={() => setDeleteLearningObjectiveShow(false)}
+                        onConfirm={() => {
+                            deleteLearningObejctive(String(dataIdLearningObjectiveWillDeleted))
+                        }}
+                        loading={false}
+                    />
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <ConfirmDeleteModal
+                        isOpen={deleteMaterialShow}
+                        onCancel={() => setDeleteMaterialShow(false)}
+                        onConfirm={() => {
+                            deleteMaterial(String(dataIdMaterialWillDeleted))
+                        }}
+                        loading={false}
+                    />
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <ConfirmDeleteModal
+                        isOpen={activityDeleteConfirmShow}
+                        onCancel={() => setActivityDeleteConfirmShow(false)}
+                        onConfirm={() => {
+                            deleteActivity(String(dataIdActivityWillDeleted))
                         }}
                         loading={false}
                     />
@@ -170,12 +268,12 @@ const TbodyAtp = ({
                                         <td>
                                             <button
                                                 onClick={() => {
-                                                    // setFormLearningObjectiveShow(true)
-                                                    // setLearningObjective({
-                                                    //     id: 0,
-                                                    //     learning_session_id: sesi?.id,
-                                                    //     description: ''
-                                                    // })
+                                                    setFormLearningObjectiveShow(true)
+                                                    setLearningObjective({
+                                                        id: 0,
+                                                        learning_session_id: sesi?.id,
+                                                        description: '',
+                                                    })
                                                 }}
                                                 className="bg-green-500 text-white p-1 rounded m-1 flex">
                                                 <Plus size={20} />
@@ -196,18 +294,18 @@ const TbodyAtp = ({
                                                             <tr>
                                                                 <td className="p-2">
                                                                     <div
-                                                                        className="editor-content"
+                                                                        className="editor-content pl-4"
                                                                         dangerouslySetInnerHTML={{ __html: atp?.description ?? "" }} />
                                                                 </td>
-                                                                <td className=" w-20 text-center">
+                                                                <td className="w-20 text-center">
                                                                     <button
                                                                         onClick={() => {
-                                                                            // setFormLearningObjectiveShow(true)
-                                                                            // setLearningObjective({
-                                                                            //     id: atp?.id,
-                                                                            //     learning_session_id: sesi?.id,
-                                                                            //     description: atp?.description
-                                                                            // })
+                                                                            setFormLearningObjectiveShow(true)
+                                                                            setLearningObjective({
+                                                                                id: atp?.id,
+                                                                                learning_session_id: sesi?.id,
+                                                                                description: atp?.description
+                                                                            })
                                                                         }}
                                                                         className="px-2 py-1 bg-blue-500 text-white rounded"
                                                                     >
@@ -215,8 +313,8 @@ const TbodyAtp = ({
                                                                     </button>
                                                                     <button
                                                                         onClick={() => {
-                                                                            // setDeleteLearningObjectiveShow(true)
-                                                                            // setDataIdLearningObjectiveWillDeleted(atp?.id)
+                                                                            setDeleteLearningObjectiveShow(true)
+                                                                            setDataIdLearningObjectiveWillDeleted(atp?.id)
                                                                         }}
                                                                         className="px-2 py-1 bg-red-500 text-white rounded"
                                                                     >
@@ -235,12 +333,12 @@ const TbodyAtp = ({
                                         <td>
                                             <button
                                                 onClick={() => {
-                                                    // setFormMaterialShow(true)
-                                                    // setMaterials({
-                                                    //     id: 0,
-                                                    //     learning_session_id: sesi?.id,
-                                                    //     description: ''
-                                                    // })
+                                                    setFormMaterialShow(true)
+                                                    setMaterials({
+                                                        id: 0,
+                                                        learning_session_id: sesi?.id,
+                                                        description: ''
+                                                    })
                                                 }}
                                                 className="bg-green-500 text-white p-1 rounded m-1 flex">
                                                 <Plus size={20} />
@@ -262,18 +360,18 @@ const TbodyAtp = ({
                                                             <tr>
                                                                 <td className="p-2">
                                                                     <div
-                                                                        className="editor-content"
+                                                                        className="editor-content pl-4"
                                                                         dangerouslySetInnerHTML={{ __html: materials?.description ?? "" }} />
                                                                 </td>
                                                                 <td className=" w-20 text-center">
                                                                     <button
                                                                         onClick={() => {
-                                                                            // setMaterials({
-                                                                            //     id: materials?.id,
-                                                                            //     learning_session_id: sesi?.id,
-                                                                            //     description: materials?.description
-                                                                            // })
-                                                                            // setFormMaterialShow(true)
+                                                                            setMaterials({
+                                                                                id: materials?.id,
+                                                                                learning_session_id: sesi?.id,
+                                                                                description: materials?.description
+                                                                            })
+                                                                            setFormMaterialShow(true)
                                                                         }}
                                                                         className="px-2 py-1 bg-blue-500 text-white rounded"
                                                                     >
@@ -281,8 +379,8 @@ const TbodyAtp = ({
                                                                     </button>
                                                                     <button
                                                                         onClick={() => {
-                                                                            // setDeleteMaterialShow(true)
-                                                                            // setDataIdMaterialWillDeleted(materials?.id)
+                                                                            setDeleteMaterialShow(true)
+                                                                            setDataIdMaterialWillDeleted(materials?.id)
                                                                         }}
                                                                         className="px-2 py-1 bg-red-500 text-white rounded"
                                                                     >
@@ -301,15 +399,15 @@ const TbodyAtp = ({
                                         <td>
                                             <button
                                                 onClick={() => {
-                                                    // setFormActivityShow(true)
-                                                    // setActivity({
-                                                    //     id: 0,
-                                                    //     learning_session_id: sesi?.id,
-                                                    //     activity_type: '',
-                                                    //     description: ''
-                                                    // })
+                                                    setFormActivityShow(true)
+                                                    setActivity({
+                                                        id: 0,
+                                                        learning_session_id: sesi?.id,
+                                                        activity_type: '',
+                                                        description: ''
+                                                    })
                                                 }}
-                                                className="bg-green-300 text-white p-1 rounded m-1 flex">
+                                                className="bg-green-500 text-white p-1 rounded m-1 flex">
                                                 <Plus size={20} />
                                             </button>
                                         </td>
@@ -322,7 +420,7 @@ const TbodyAtp = ({
                                                 </div>
                                             }
                                             {
-                                                sesi?.activity && sesi?.activity?.length > 0 && sesi?.activity?.map((activities: LearningObjectiveProps) => (
+                                                sesi?.activity && sesi?.activity?.length > 0 && sesi?.activity?.map((activities: ActivityProps) => (
                                                     <table key={activities?.id} className="w-full mb-2">
                                                         <tbody>
                                                             <tr>
@@ -334,12 +432,13 @@ const TbodyAtp = ({
                                                                 <td className=" w-20 text-center">
                                                                     <button
                                                                         onClick={() => {
-                                                                            // setactivities({
-                                                                            //     id: activities?.id,
-                                                                            //     learning_session_id: sesi?.id,
-                                                                            //     description: activities?.description
-                                                                            // })
-                                                                            // setFormactivitieshow(true)
+                                                                            setActivity({
+                                                                                id: activities?.id,
+                                                                                learning_session_id: sesi?.id,
+                                                                                description: activities?.description,
+                                                                                activity_type: activities?.activity_type
+                                                                            })
+                                                                            setFormActivityShow(true)
                                                                         }}
                                                                         className="px-2 py-1 bg-blue-500 text-white rounded"
                                                                     >
@@ -347,8 +446,8 @@ const TbodyAtp = ({
                                                                     </button>
                                                                     <button
                                                                         onClick={() => {
-                                                                            // setDeleteactivitieshow(true)
-                                                                            // setDataIdMaterialWillDeleted(activities?.id)
+                                                                            setActivityDeleteConfirmShow(true)
+                                                                            setDataIdActivityWillDeleted(activities?.id)
                                                                         }}
                                                                         className="px-2 py-1 bg-red-500 text-white rounded"
                                                                     >
@@ -405,6 +504,131 @@ const TbodyAtp = ({
                                 })}
                                 className="w-full border rounded px-3 py-2 mb-3"
                                 placeholder="Durasi / Jam Pelajaran (JP)"
+                            />
+                        </div>
+                    </Modal>
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <Modal
+                        title={learningObjective?.id === 0 ? "Tambah Tujuan Pembelajaran" : "Update Tujuan Pembelajaran"}
+                        isOpen={formLearningObjectiveShow}
+                        onClose={() => setFormLearningObjectiveShow(!formLearningObjectiveShow)}
+                        actionForm={() => {
+                            if (learningObjective?.id === 0) {
+                                submissionLearningObejctive(learningObjective)
+                            } else {
+                                updateLearningObejctive(learningObjective)
+                            }
+                        }}
+                    >
+                        {
+                            learningObjective?.id === 0 ?
+                                (errorLearningObjective as AxiosError<{ message: string }>)?.response?.data?.message &&
+                                <span className="text-red-300">{(errorLearningObjective as AxiosError<{ message: string }>)?.response?.data?.message}</span> : null
+                        }
+
+                        <div className="m-2">
+                            <label className="block text-sm font-medium mb-1">Judul Sesi</label>
+                            <JoditEditor
+                                config={config}
+                                ref={editor}
+                                value={learningObjective?.description}
+                                onChange={(newContent: string) => setLearningObjective({
+                                    ...learningObjective,
+                                    description: newContent
+                                })}
+                            />
+                        </div>
+                    </Modal>
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <Modal
+                        title={materials?.id === 0 ? "Tambah Materi Pokok" : "Update Materi Pokok"}
+                        isOpen={formMaterialsShow}
+                        onClose={() => setFormMaterialShow(!formMaterialsShow)}
+                        actionForm={() => {
+                            if (materials?.id === 0) {
+                                mutateMaterials(materials)
+                            } else {
+                                updateMaterial(materials)
+                            }
+                        }}
+                    >
+                        {
+                            materials.id === 0 ?
+                                (errorMaterials as AxiosError<{ message: string }>)?.response?.data?.message &&
+                                <span className="text-red-300">{(errorMaterials as AxiosError<{ message: string }>)?.response?.data?.message}</span> : null
+                        }
+
+                        <div className="m-2">
+                            <label className="block text-sm font-medium mb-1">MATERI</label>
+                            <JoditEditor
+                                config={config}
+                                ref={editor}
+                                value={materials?.description}
+                                onChange={(newContent: string) => setMaterials({
+                                    ...materials,
+                                    description: newContent
+                                })}
+                            />
+                        </div>
+                    </Modal>
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <Modal
+                        title={activity?.id === 0 ? "Tambah Aktivitas Pembelajaran" : "Update Aktivitas Pembelajaran"}
+                        isOpen={formActivityShow}
+                        onClose={() => setFormActivityShow(!formActivityShow)}
+                        actionForm={() => {
+                            activity?.id === 0 ? mutateActivity(activity) : updateActivity(activity)
+                        }}
+                    >
+                        {
+                            activity.id === 0 ?
+                                (errorActivity as AxiosError<{ message: string }>)?.response?.data?.message &&
+                                <span className="text-red-300">{(errorActivity as AxiosError<{ message: string }>)?.response?.data?.message}</span> : null
+                        }
+                        <div className="m-2">
+                            <label className="block text-sm font-medium mb-1">Pilih Mapel / Kelas </label>
+                            <select
+                                value={activity?.activity_type}
+                                onChange={(e: {
+                                    target: {
+                                        value: string;
+                                    }
+                                }) => {
+                                    setActivity({
+                                        ...activity,
+                                        activity_type: e.target.value
+                                    })
+                                }}
+                                className="w-full border rounded px-3 py-2 mb-3"
+                            >
+                                <option value="">-- Pilih Tipe Aktivitas Belajar --</option>
+                                <option value="diskusi">-- Diskusi --</option>
+                                <option value="praktikum">-- Praktikum --</option>
+                                <option value="simulasi">-- Simulasi --</option>
+                                <option value="presentasi">-- Presentasi --</option>
+
+                            </select>
+                        </div>
+
+                        <div className="m-2">
+                            <label className="block text-sm font-medium mb-1">Deskripsi</label>
+                            <textarea
+                                value={activity?.description}
+                                onChange={(e) => setActivity({
+                                    ...activity,
+                                    description: e.target.value
+                                })}
+                                className="w-full border rounded px-3 py-2 mb-3"
+                                placeholder="Deskripsi Aktivitas"
                             />
                         </div>
                     </Modal>

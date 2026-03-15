@@ -1,16 +1,319 @@
 import {
     destroycp,
+    destroyLearningObjective,
     destroyLearningSession,
+    destroyMaterial,
     destroyModule,
+    destroySessionActivity,
     fetchModules,
     storeCp,
+    storeLearningObjective,
     storeLearningSession,
-    storeModule, updateCp,
+    storeMaterial,
+    storeModule,
+    storeSessionActivity,
+    updateCp,
+    updateLearningObjective,
     updateLearningSession,
-    updateModule
+    updateLMaterial,
+    updateModule,
+    updateSessionActivity
 } from "@/services/cpServices";
-import { CpProps, LearningSessionProps, ModuleSubmissionProps, ModulPropsResponse, SuccessCallback } from "@/types";
+import {
+    CpProps,
+    LearningSessionProps,
+    LearningObjectiveProps,
+    MaterialsProps,
+    ModuleSubmissionProps,
+    ModulPropsResponse,
+    SuccessCallback
+} from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export const useDestroyActivity = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (id: string) => {
+            const response = await destroySessionActivity(id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useUpdateActivity = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (variables: ModuleSubmissionProps) => {
+            const response = await updateSessionActivity(variables, variables?.id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useStoreActivity = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (payload) => {
+            const response = await storeSessionActivity(payload);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+/**  CRUD MATERIAL **/
+
+export const useDestroyMaterial = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (id: string) => {
+            const response = await destroyMaterial(id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useUpdateMaterial = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (variables: MaterialsProps) => {
+            const response = await updateLMaterial(variables, variables?.id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useStoreMaterial = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (payload: MaterialsProps) => {
+            const response = await storeMaterial(payload);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+/** CRUD  LEARNING OBJECTIVE  **/
+
+export const useDestroyLearningObjective = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (id: string) => {
+            const response = await destroyLearningObjective(id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useUpdateLearningObjective = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (variables: LearningObjectiveProps) => {
+            const response = await updateLearningObjective(variables, variables?.id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useStoreLearningObjective = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (payload: LearningObjectiveProps) => {
+            const response = await storeLearningObjective(payload);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+/** CRUD  LEARNING SESSION **/
 
 export const useDestroyLearningSession = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();
@@ -101,11 +404,7 @@ export const useStoreLearningSession = (onSuccessCallback?: SuccessCallback) => 
 }
 
 
-/** 
- * * CRUD
- * ** CP
- * ***
- **/
+/** CRUD CP **/
 
 export const useDestroyCp = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();
@@ -194,11 +493,7 @@ export const useStoreCp = (onSuccessCallback?: SuccessCallback) => {
     });
 }
 
-/** 
- * *CRUD
- * **MODULES
- * ***
- **/
+/** CRUD MODULES **/
 
 export const useUpdateModules = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();
