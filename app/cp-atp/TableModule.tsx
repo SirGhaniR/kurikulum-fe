@@ -6,6 +6,8 @@ import { ModuleSubmissionProps } from "@/types";
 import Modal from "@/components/Modal";
 import JoditEditor from "jodit-react";
 import Toast from "@/components/Toast";
+import TbodyCp from "./TbodyCp";
+import TbodyAtp from "./TbodyAtp";
 
 const TableModule = ({
     item
@@ -74,7 +76,8 @@ const TableModule = ({
             height: 400,
             uploader: {
                 insertImageAsBase64URI: true
-            }
+            },
+            toolbarButtonSize: 'small' as const,
         }),
         []
     );
@@ -152,10 +155,9 @@ const TableModule = ({
                                         <td className="font-bold text-left">: {item?.total_hours} Jam Pelajaran (JP) @ {item?.meeting_range} Menit</td>
                                     </tr>
                                     <tr className="my-4">
-                                        <td className="font-bold text-left py-4" width={200}>Prasyarat: </td>
-                                        <td className="font-bold text-left"> <div
-                                            dangerouslySetInnerHTML={{ __html: `${item?.prerequisite ?? ""}` }}>
-                                        </div>
+                                        <td className="font-bold text-left py-4" width={200}>Prasyarat </td>
+                                        <td >
+                                            : <div dangerouslySetInnerHTML={{ __html: item?.prerequisite ?? "" }} />
                                         </td>
                                     </tr>
                                 </thead>
@@ -197,337 +199,16 @@ const TableModule = ({
                         </td>
                     </tr>
                 </thead>
-                {/* <tbody>
-                <tr >
-                    <td className="py-4 font-bold">A. Capaian Pembelajaran</td>
-                    <td>
-                        <button
-                            onClick={() => {
-                                setFormCpShow(true)
-                                setCpForm({
-                                    id: 0,
-                                    module_id: item?.id,
-                                    description: ''
-                                })
-                            }}
-                            className="bg-green-300 text-white p-1 rounded m-1 flex">
-                            <Plus size={20} />
-                        </button>
-                    </td>
-                </tr>
-                <tr>
-                    <td colSpan={2}>
-                        Setelah menyelesaikan modul ini, peserta didik diharapkan mampu:
-                    </td>
-                </tr>
-                {
-                    item?.cp?.length > 0 ? item?.cp?.map((cp: CpProps) => <tr key={cp?.id}>
-                        <td>
-                            <div
-                                className="editor-content"
-                                dangerouslySetInnerHTML={{ __html: cp?.description ?? "" }} />
-                        </td>
-                        <td>
-                            <button
-                                onClick={() => {
-                                    setFormCpShow(true)
-                                    setCpForm({
-                                        id: cp?.id,
-                                        module_id: item?.id,
-                                        description: cp?.description
-                                    })
-                                }}
-                                className="px-2 py-1 bg-blue-500 text-white rounded"
-                            >
-                                <Edit size={20} />
-                            </button>
-                            <button
-                                onClick={() => {
-                                    console.log(cp?.id)
-                                    setDeleteCPConfirmShow(true)
-                                    setDataIdCpWillDeleted(cp?.id)
-                                }}
-                                className="px-2 py-1 bg-red-500 text-white rounded"
-                            >
-                                <Delete size={20} />
-                            </button>
-                        </td>
-                    </tr>) : <tr>
-                        <td colSpan={2}>
-                            belum ada capaian yang ditambahkan:
-                        </td>
-                    </tr>
-                }
-                <tr>
-                    <td className="py-4 font-bold" colSpan={2}>B. Alur Tujuan Pembelajaran</td>
-                </tr>
-                <tr>
-                    <td colSpan={2}>
-                        Berikut adalah detail tujuan Pembelajaran untuk setiap sesi, beserta estimasi waktu dan aktivitas yang direkomendasikan:
-                    </td>
-                </tr>
-                <tr>
-                    <td className="py-4" colSpan={2}>
-                        {
-                            item?.sesi?.length === 0 && <i>Belum ada sesi yang ditambahkan</i>
-                        }
-                        {
-                            item?.sesi && item?.sesi.length > 0 && item?.sesi.map((sesi: LearningSessionProps) => (
-                                <table key={sesi?.id} className="w-full my-2 border-b-2">
-                                    <tbody>
-                                        <tr >
-                                            <td className="p-2">
-                                                <div
-                                                    className="editor-content"
-                                                    dangerouslySetInnerHTML={{ __html: sesi?.title ?? "" }} />
-                                            </td>
-                                            <td className=" w-20 text-center">
-                                                <button
-                                                    onClick={() => {
-                                                        setFormSessionLearningShow(true)
-                                                        setLearningSession({
-                                                            id: sesi?.id,
-                                                            module_id: item?.id,
-                                                            title: sesi?.title,
-                                                            duration: sesi?.duration
-                                                        })
-                                                    }}
-                                                    className="px-2 py-1 bg-blue-500 text-white rounded"
-                                                >
-                                                    <Edit size={20} />
-                                                </button>
-                                                <button
-                                                    onClick={() => {
-                                                        setDeleteSessionLearningShow(true)
-                                                        setDataIdSessionLearningWillDeleted(sesi?.id)
-                                                    }}
-                                                    className="px-2 py-1 bg-red-500 text-white rounded"
-                                                >
-                                                    <Delete size={20} />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2 font-bold">Durasi: {sesi?.duration} Jam Pelajaran (JP)</td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2 font-bold">Tujuan Pembelajaran</td>
-                                            <td>
-                                                <button
-                                                    onClick={() => {
-                                                        setFormLearningObjectiveShow(true)
-                                                        setLearningObjective({
-                                                            id: 0,
-                                                            learning_session_id: sesi?.id,
-                                                            description: ''
-                                                        })
-                                                    }}
-                                                    className="bg-green-300 text-white p-1 rounded m-1 flex">
-                                                    <Plus size={20} />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2">
-                                                {
-                                                    sesi?.atp?.length === 0 && <i>Belum ada tujuan pembelajaran yang ditambahkan</i>
-                                                }
-                                                {
-                                                    sesi?.atp && sesi?.atp?.length > 0 && sesi?.atp?.map((atp: LearningObjectiveProps) => (
-                                                        <table key={atp?.id} className="w-full mb-2">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="p-2">
-                                                                        <div
-                                                                            className="editor-content"
-                                                                            dangerouslySetInnerHTML={{ __html: atp?.description ?? "" }} />
-                                                                    </td>
-                                                                    <td className=" w-20 text-center">
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                setFormLearningObjectiveShow(true)
-                                                                                setLearningObjective({
-                                                                                    id: atp?.id,
-                                                                                    learning_session_id: sesi?.id,
-                                                                                    description: atp?.description
-                                                                                })
-                                                                            }}
-                                                                            className="px-2 py-1 bg-blue-500 text-white rounded"
-                                                                        >
-                                                                            <Edit size={20} />
-                                                                        </button>
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                setDeleteLearningObjectiveShow(true)
-                                                                                setDataIdLearningObjectiveWillDeleted(atp?.id)
-                                                                            }}
-                                                                            className="px-2 py-1 bg-red-500 text-white rounded"
-                                                                        >
-                                                                            <Delete size={20} />
-                                                                        </button>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    ))
-                                                }
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2 font-bold">Materi Pokok:</td>
-                                            <td>
-                                                <button
-                                                    onClick={() => {
-                                                        setFormMaterialShow(true)
-                                                        setMaterials({
-                                                            id: 0,
-                                                            learning_session_id: sesi?.id,
-                                                            description: ''
-                                                        })
-                                                    }}
-                                                    className="bg-green-300 text-white p-1 rounded m-1 flex">
-                                                    <Plus size={20} />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2">
-                                                {
-                                                    sesi?.materials?.length === 0 && <i>Belum ada materi pokok yang ditambahkan</i>
-                                                }
-                                                {
-                                                    sesi?.materials && sesi?.materials?.length > 0 && sesi?.materials?.map((materials: LearningObjectiveProps) => (
-                                                        <table key={materials?.id} className="w-full mb-2">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="p-2">
-                                                                        <div
-                                                                            className="editor-content"
-                                                                            dangerouslySetInnerHTML={{ __html: materials?.description ?? "" }} />
-                                                                    </td>
-                                                                    <td className=" w-20 text-center">
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                setMaterials({
-                                                                                    id: materials?.id,
-                                                                                    learning_session_id: sesi?.id,
-                                                                                    description: materials?.description
-                                                                                })
-                                                                                setFormMaterialShow(true)
-                                                                            }}
-                                                                            className="px-2 py-1 bg-blue-500 text-white rounded"
-                                                                        >
-                                                                            <Edit size={20} />
-                                                                        </button>
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                setDeleteMaterialShow(true)
-                                                                                setDataIdMaterialWillDeleted(materials?.id)
-                                                                            }}
-                                                                            className="px-2 py-1 bg-red-500 text-white rounded"
-                                                                        >
-                                                                            <Delete size={20} />
-                                                                        </button>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    ))
-                                                }
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2 font-bold">Aktivitas Belajar:</td>
-                                            <td>
-                                                <button
-                                                    onClick={() => {
-                                                        setFormActivityShow(true)
-                                                        setActivity({
-                                                            id: 0,
-                                                            learning_session_id: sesi?.id,
-                                                            activity_type: '',
-                                                            description: ''
-                                                        })
-                                                    }}
-                                                    className="bg-green-300 text-white p-1 rounded m-1 flex">
-                                                    <Plus size={20} />
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td className="p-2">
-                                                {
-                                                    sesi?.activity?.length === 0 && <i>Belum ada aktivitas pembelajaran yang ditambahkan</i>
-                                                }
-                                                {
-                                                    sesi?.activity && sesi?.activity?.length > 0 && sesi?.activity?.map((activities: LearningObjectiveProps) => (
-                                                        <table key={activities?.id} className="w-full mb-2">
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td className="p-2">
-                                                                        <div
-                                                                            className="editor-content"
-                                                                            dangerouslySetInnerHTML={{ __html: activities?.description ?? "" }} />
-                                                                    </td>
-                                                                    <td className=" w-20 text-center">
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                // setactivities({
-                                                                                //     id: activities?.id,
-                                                                                //     learning_session_id: sesi?.id,
-                                                                                //     description: activities?.description
-                                                                                // })
-                                                                                // setFormactivitieshow(true)
-                                                                            }}
-                                                                            className="px-2 py-1 bg-blue-500 text-white rounded"
-                                                                        >
-                                                                            <Edit size={20} />
-                                                                        </button>
-                                                                        <button
-                                                                            onClick={() => {
-                                                                                // setDeleteactivitieshow(true)
-                                                                                // setDataIdMaterialWillDeleted(activities?.id)
-                                                                            }}
-                                                                            className="px-2 py-1 bg-red-500 text-white rounded"
-                                                                        >
-                                                                            <Delete size={20} />
-                                                                        </button>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    ))
-                                                }
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            ))
-                        }
-                    </td>
-                    <td>
-                        <button
-                            onClick={() => {
-                                setFormSessionLearningShow(true)
-                                setLearningSession({
-                                    id: 0,
-                                    module_id: item?.id,
-                                    title: '',
-                                    duration: 0
-                                })
-                            }}
-                            className="bg-green-300 text-white p-1 rounded m-1 flex">
-                            <Plus size={20} /> Sesi
-                        </button>
-                    </td>
-                </tr>
-            </tbody> */}
+                <TbodyCp
+                    item={item}
+                />
+                <TbodyAtp item={item} />
             </table>
             <ConfirmDeleteModal
                 isOpen={deleteModuleConfirmShow}
                 onCancel={() => setDeleteModuleConfirmShow(false)}
                 onConfirm={() => {
-                    deleteModules(dataIdWillDeleted)
+                    deleteModules(String(dataIdWillDeleted))
                 }}
                 loading={false}
             />

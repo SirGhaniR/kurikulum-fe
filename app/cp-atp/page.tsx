@@ -23,6 +23,7 @@ const CpAtp = () => {
     };
 
     const { data } = useFetchModules()
+
     const { data: subject } = useFetchSubjectByTeacher()
     const distinctData = getDistinctClassSubject(subject?.data ?? []);
 
@@ -84,7 +85,6 @@ const CpAtp = () => {
             class_room_id: 0
         })
     };
-
 
 
     const {

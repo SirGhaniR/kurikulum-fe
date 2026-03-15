@@ -32,7 +32,7 @@ export default function Accordion({
 
                     {activeIndex === index && (
                         <div
-                            className={`overflow-hidden transition-all duration-300 ${activeIndex === index ? "max-h-96 p-4" : "max-h-0"
+                            className={`overflow-hidden transition-all duration-300 ${activeIndex === index ? "max-h-auto p-4" : "max-h-0"
                                 }`}
                         >
                             <TableModule
