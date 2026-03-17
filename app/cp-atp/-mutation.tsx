@@ -5,6 +5,7 @@ import {
     destroyMaterial,
     destroyModule,
     destroySessionActivity,
+    destroySessionAssesment,
     fetchModules,
     storeCp,
     storeLearningObjective,
@@ -12,12 +13,14 @@ import {
     storeMaterial,
     storeModule,
     storeSessionActivity,
+    storeSessionAssesment,
     updateCp,
     updateLearningObjective,
     updateLearningSession,
     updateLMaterial,
     updateModule,
-    updateSessionActivity
+    updateSessionActivity,
+    updateSessionAssesment
 } from "@/services/cpServices";
 import {
     CpProps,
@@ -26,9 +29,105 @@ import {
     MaterialsProps,
     ModuleSubmissionProps,
     ModulPropsResponse,
-    SuccessCallback
+    SuccessCallback,
+    ActivityProps
 } from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export const useDestroyActivityAssesment = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (id: string) => {
+            const response = await destroySessionAssesment(id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useUpdateActivityAssesment = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (variables: MaterialsProps) => {
+            const response = await updateSessionAssesment(variables, variables?.id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useStoreActivityAssesment = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (payload: MaterialsProps) => {
+            const response = await storeSessionAssesment(payload);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['modules'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+/**  CRUD ACTIVITY **/
 
 export const useDestroyActivity = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();
@@ -65,7 +164,7 @@ export const useUpdateActivity = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: async (variables: ModuleSubmissionProps) => {
+        mutationFn: async (variables: ActivityProps) => {
             const response = await updateSessionActivity(variables, variables?.id);
             return response?.data;
         },
@@ -96,7 +195,7 @@ export const useStoreActivity = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: async (payload) => {
+        mutationFn: async (payload: ActivityProps) => {
             const response = await storeSessionActivity(payload);
             return response?.data;
         },

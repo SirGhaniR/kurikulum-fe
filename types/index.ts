@@ -61,6 +61,7 @@ export interface LearningSessionProps {
     atp?: LearningObjectiveProps[],
     materials?: MaterialsProps[],
     activity?: ActivityProps[],
+    assesment?: LearningObjectiveProps[],
 }
 
 export interface LearningSessionResponse {

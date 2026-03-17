@@ -5,14 +5,17 @@ import { Delete, Edit, Plus } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import {
     useDestroyActivity,
+    useDestroyActivityAssesment,
     useDestroyLearningObjective,
     useDestroyLearningSession,
     useDestroyMaterial,
     useStoreActivity,
+    useStoreActivityAssesment,
     useStoreLearningObjective,
     useStoreLearningSession,
     useStoreMaterial,
     useUpdateActivity,
+    useUpdateActivityAssesment,
     useUpdateLearningObjective,
     useUpdateLearningSession,
     useUpdateMaterial
@@ -86,6 +89,15 @@ const TbodyAtp = ({
         description: ''
     })
 
+    const [formAssesmentShow, setFormAssesmentShow] = useState(false)
+    const [activityAssesmentDeleteConfirmShow, setAssesmentDeleteConfirmShow] = useState(false)
+    const [dataIdAssesmentWillDeleted, setDataIdAssesmentWillDeleted] = useState(0);
+    const [assesmentForm, setAssesmentForm] = useState({
+        id: 0,
+        learning_session_id: 0,
+        description: ''
+    })
+
     const config = useMemo(
         () => ({
             readonly: false,
@@ -110,6 +122,8 @@ const TbodyAtp = ({
         setDeleteMaterialShow(false)
         setFormActivityShow(false)
         setActivityDeleteConfirmShow(false)
+        setFormAssesmentShow(false)
+        setAssesmentDeleteConfirmShow(false)
     };
     const editor = useRef(null);
 
@@ -140,6 +154,14 @@ const TbodyAtp = ({
     } = useStoreActivity(handleSuccess);
     const { mutate: deleteActivity } = useDestroyActivity(handleSuccess)
     const { mutate: updateActivity } = useUpdateActivity(handleSuccess)
+
+    const {
+        mutate: mutateActivityAssesment,
+        error: errorActivityAssesment
+    } = useStoreActivityAssesment(handleSuccess);
+    const { mutate: deleteActivityAssesment } = useDestroyActivityAssesment(handleSuccess)
+    const { mutate: updateActivityAssesment } = useUpdateActivityAssesment(handleSuccess)
+
 
 
     return (
@@ -210,6 +232,18 @@ const TbodyAtp = ({
                         onCancel={() => setActivityDeleteConfirmShow(false)}
                         onConfirm={() => {
                             deleteActivity(String(dataIdActivityWillDeleted))
+                        }}
+                        loading={false}
+                    />
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <ConfirmDeleteModal
+                        isOpen={activityAssesmentDeleteConfirmShow}
+                        onCancel={() => setAssesmentDeleteConfirmShow(false)}
+                        onConfirm={() => {
+                            deleteActivityAssesment(String(dataIdAssesmentWillDeleted))
                         }}
                         loading={false}
                     />
@@ -461,6 +495,71 @@ const TbodyAtp = ({
                                             }
                                         </td>
                                     </tr>
+                                    <tr>
+                                        <td className="p-2 font-bold">Assesmen:</td>
+                                        <td>
+                                            <button
+                                                onClick={() => {
+                                                    setFormAssesmentShow(true)
+                                                    setAssesmentForm({
+                                                        id: 0,
+                                                        learning_session_id: sesi?.id,
+                                                        description: ''
+                                                    })
+                                                }}
+                                                className="bg-green-500 text-white p-1 rounded m-1 flex">
+                                                <Plus size={20} />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-2">
+                                            {
+                                                sesi?.assesment?.length === 0 && <div className='text-center'>
+                                                    <i className="text-red-500">Belum ada aktivitas pembelajaran yang ditambahkan</i>
+                                                </div>
+                                            }
+                                            {
+                                                sesi?.assesment && sesi?.assesment?.length > 0 && sesi?.assesment?.map((assement: LearningObjectiveProps) => (
+                                                    <table key={assement?.id} className="w-full mb-2">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td className="p-2">
+                                                                    <div
+                                                                        className="editor-content"
+                                                                        dangerouslySetInnerHTML={{ __html: assement?.description ?? "" }} />
+                                                                </td>
+                                                                <td className=" w-20 text-center">
+                                                                    <button
+                                                                        onClick={() => {
+                                                                            setAssesmentForm({
+                                                                                id: assement?.id,
+                                                                                learning_session_id: sesi?.id,
+                                                                                description: assement?.description,
+                                                                            })
+                                                                            setFormAssesmentShow(true)
+                                                                        }}
+                                                                        className="px-2 py-1 bg-blue-500 text-white rounded"
+                                                                    >
+                                                                        <Edit size={20} />
+                                                                    </button>
+                                                                    <button
+                                                                        onClick={() => {
+                                                                            setAssesmentDeleteConfirmShow(true)
+                                                                            setDataIdAssesmentWillDeleted(assement?.id)
+                                                                        }}
+                                                                        className="px-2 py-1 bg-red-500 text-white rounded"
+                                                                    >
+                                                                        <Delete size={20} />
+                                                                    </button>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                ))
+                                            }
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         ))
@@ -586,7 +685,11 @@ const TbodyAtp = ({
                         isOpen={formActivityShow}
                         onClose={() => setFormActivityShow(!formActivityShow)}
                         actionForm={() => {
-                            activity?.id === 0 ? mutateActivity(activity) : updateActivity(activity)
+                            if (activity?.id === 0) {
+                                mutateActivity(activity);
+                            } else {
+                                updateActivity(activity);
+                            }
                         }}
                     >
                         {
@@ -629,6 +732,40 @@ const TbodyAtp = ({
                                 })}
                                 className="w-full border rounded px-3 py-2 mb-3"
                                 placeholder="Deskripsi Aktivitas"
+                            />
+                        </div>
+                    </Modal>
+                </td>
+            </tr>
+            <tr>
+                <td colSpan={3}>
+                    <Modal
+                        title={assesmentForm?.id === 0 ? "Tambah Assesment" : "Update Assesment"}
+                        isOpen={formAssesmentShow}
+                        onClose={() => setFormAssesmentShow(!formAssesmentShow)}
+                        actionForm={() => {
+                            if (assesmentForm?.id === 0) {
+                                mutateActivityAssesment(assesmentForm);
+                            } else {
+                                updateActivityAssesment(assesmentForm);
+                            }
+                        }}
+                    >
+                        {
+                            assesmentForm.id === 0 ?
+                                (errorActivityAssesment as AxiosError<{ message: string }>)?.response?.data?.message &&
+                                <span className="text-red-300">{(errorActivityAssesment as AxiosError<{ message: string }>)?.response?.data?.message}</span> : null
+                        }
+                        <div className="m-2">
+                            <label className="block text-sm font-medium mb-1">Deskripsi</label>
+                            <textarea
+                                value={assesmentForm?.description}
+                                onChange={(e) => setAssesmentForm({
+                                    ...assesmentForm,
+                                    description: e.target.value
+                                })}
+                                className="w-full border rounded px-3 py-2 mb-3"
+                                placeholder="Deskripsi assesmen"
                             />
                         </div>
                     </Modal>
