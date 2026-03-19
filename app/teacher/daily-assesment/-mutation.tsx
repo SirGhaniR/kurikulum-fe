@@ -1,6 +1,189 @@
-import { destroyDailyExam, fetchDailyExam, storeDailyExam, updateDailyExam } from "@/services/dailyExamServices";
-import { DailyExamPayload, DailyExamResponse, SuccessCallback } from "@/types";
+import {
+    destroyDailyExam,
+    destroyQuestionDailyExam,
+    fetchDailyExam,
+    fetchDetailDailyExam,
+    storeDailyExam,
+    storeQuestionDailyExam,
+    storeQuestionMultipleChoiceDailyExam,
+    updateDailyExam,
+    updateQuestionDailyExam,
+    updateQuestionMultipleChoiceDailyExam
+} from "@/services/dailyExamServices";
+import {
+    DailyExamDwetailsResponse,
+    DailyExamPayload,
+    DailyExamQuestionPayload,
+    DailyExamResponse,
+    SuccessCallback
+} from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export const useUpdateQuestionDailyExam = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation<DailyExamResponse, object, DailyExamQuestionPayload>({
+        mutationFn: async (payload: DailyExamQuestionPayload) => {
+            const response = await updateQuestionDailyExam(payload, String(payload?.id));
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['daily_exam_detail'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useDeleteQuestionDailyExam = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (id: string) => {
+            const response = await destroyQuestionDailyExam(id);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['daily_exam_detail'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+
+export const useUpdateQuestionMultipleDailyExam = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation<DailyExamResponse, object, DailyExamQuestionPayload>({
+        mutationFn: async (payload: DailyExamQuestionPayload) => {
+            const response = await updateQuestionMultipleChoiceDailyExam(payload, String(payload?.id));
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['daily_exam_detail'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useStoreQuestionDailyExam = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation<DailyExamResponse, object, DailyExamQuestionPayload>({
+        mutationFn: async (payload) => {
+            const response = await storeQuestionDailyExam(payload);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['daily_exam_detail'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+export const useStoreQuestionMultipleChoiceDailyExam = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation<DailyExamResponse, object, DailyExamQuestionPayload>({
+        mutationFn: async (payload) => {
+            const response = await storeQuestionMultipleChoiceDailyExam(payload);
+            return response?.data;
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['daily_exam_detail'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+/** Exam Mutations */
+
+export const useFetchDailyDetailExam = (id: number) => {
+    return useQuery<DailyExamDwetailsResponse>({
+        queryKey: ["daily_exam_detail", id],
+        queryFn: () => fetchDetailDailyExam(id),
+        enabled: !!id,
+    });
+};
 
 export const useUpdateDailyExam = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();

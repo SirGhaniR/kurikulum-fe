@@ -95,6 +95,7 @@ export const dayLabel: unknown = [
 ]
 
 type Schedule = {
+    id: number;
     subject: { name: string, id: number; code: string };
     class: { name: string; id: number };
 };
@@ -102,11 +103,12 @@ type Schedule = {
 export function getDistinctClassSubject(data: Schedule[]) {
     const map = new Map();
 
-    data.forEach((item) => {
+    data.forEach((item, index) => {
         const key = `${item.class.name}-${item.class.id}-${item.subject.name}-${item.subject.id}-${item.subject.code}`;
 
         if (!map.has(key)) {
             map.set(key, {
+                id: index,
                 class: item.class.name,
                 subject: item.subject.name,
                 subject_id: item.subject.id,

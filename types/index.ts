@@ -336,7 +336,7 @@ export interface DailyExamListProps {
             option?: string;
             label?: string;
             option_label?: string;
-            is_correct?: boolean;
+            is_correct?: string;
         }[]
     }[];
     participants?: {
@@ -354,7 +354,7 @@ export interface DailyExamListProps {
 export interface ParticapanAnswer {
     id?: number;
     answer_text?: string;
-    is_correct?: boolean;
+    is_correct?: string;
     score?: number;
     question?: {
         id?: number;
@@ -381,4 +381,18 @@ export interface DailyExamPayload {
     exam_type: string;
     started_at: string;
     ended_at: string;
+}
+
+export interface DailyExamQuestionPayload {
+    id?: number;
+    daily_test_id?: number | string;
+    question_text: string;
+    question_type?: string;
+    score_weight?: number;
+    options?: {
+        id?: number;
+        option_label?: string;
+        option_text?: string;
+        is_correct?: string;
+    }[];
 }
