@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'pischool.curriculum.app.ngubartech.com',
+        pathname: '/storage/uploads/**',
+      },
+    ],
+  },
 };
 
 export default nextConfig;

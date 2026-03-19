@@ -10,6 +10,7 @@ import {
     updateQuestionDailyExam,
     updateQuestionMultipleChoiceDailyExam
 } from "@/services/dailyExamServices";
+import { fetchUploadImages, uploadImageStore } from "@/services/uploadImageQuestionServices";
 import {
     DailyExamDwetailsResponse,
     DailyExamPayload,
@@ -18,6 +19,46 @@ import {
     SuccessCallback
 } from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+export const useFetchUploadImage = () => {
+    return useQuery({
+        queryKey: ["upload_image"],
+        queryFn: fetchUploadImages,
+    });
+};
+
+export const useStoreUploadImage = (onSuccessCallback?: SuccessCallback) => {
+    const queryClient = useQueryClient();
+
+    return useMutation<void, object, FormData>({
+        mutationFn: async (payload) => {
+            const response = await uploadImageStore(payload)
+            return response.data
+        },
+
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ['upload_image'] });
+
+            if (onSuccessCallback) {
+                onSuccessCallback(data);
+            }
+
+        },
+
+        onError: (error?: {
+            response?: {
+                data?: {
+                    message?: string
+                }
+            }
+        }) => {
+            return error?.response
+        },
+
+    });
+}
+
+/** Question Daily Exam Mutations */
 
 export const useUpdateQuestionDailyExam = (onSuccessCallback?: SuccessCallback) => {
     const queryClient = useQueryClient();

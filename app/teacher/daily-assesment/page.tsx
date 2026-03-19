@@ -5,6 +5,7 @@ import PrivateRoute from '@/components/PrivateRoute'
 import { tabItem } from './-tab'
 import { useState } from 'react'
 import ListDailyExam from './ListDailyExam'
+import UploadImageQuestion from './UploadImageQuestion'
 
 const DailyAssesment = () => {
 
@@ -27,6 +28,12 @@ const DailyAssesment = () => {
                     activeTab === 1 &&
                     <div className="bg-white rounded shadow overflow-auto mt-4">
                         <ListDailyExam className="p-4" />
+                    </div>
+                }
+                {
+                    activeTab === 2 &&
+                    <div className="bg-white rounded shadow overflow-auto mt-4">
+                        <UploadImageQuestion />
                     </div>
                 }
             </AdminLayout>
