@@ -2,10 +2,15 @@ import axios from "axios";
 import { useAuthStore } from "../Store/authStore";
 import { BASE_URL } from "@/utils";
 
-let isRefreshing = false;
-let failedQueue: any[] = [];
+interface QueueItem {
+    resolve: (value: string | null) => void;
+    reject: (reason?: Error | unknown) => void;
+}
 
-const processQueue = (error: any, token: string | null = null) => {
+let isRefreshing = false;
+let failedQueue: QueueItem[] = [];
+
+const processQueue = (error: Error | null, token: string | null = null) => {
     failedQueue.forEach((prom) => {
         if (error) {
             prom.reject(error);
@@ -57,14 +62,16 @@ api.interceptors.response.use(
             const authStore = useAuthStore.getState();
 
             if (isRefreshing) {
+                let rejectFn: (reason?: unknown) => void = () => { };
                 return new Promise((resolve, reject) => {
+                    rejectFn = reject;
                     failedQueue.push({ resolve, reject });
                 })
                     .then((token) => {
                         originalRequest.headers.Authorization = "Bearer " + token;
                         return api(originalRequest);
                     })
-                    .catch(Promise.reject);
+                    .catch(rejectFn);
             }
 
             isRefreshing = true;
@@ -89,7 +96,7 @@ api.interceptors.response.use(
 
                 return api(originalRequest);
             } catch (err) {
-                processQueue(err, null);
+                processQueue(err as Error, null);
                 isRefreshing = false;
 
                 authStore.logout();
@@ -127,14 +134,16 @@ apiUpload.interceptors.response.use(
             const authStore = useAuthStore.getState();
 
             if (isRefreshing) {
+                let rejectFn: (reason?: unknown) => void = () => { };
                 return new Promise((resolve, reject) => {
+                    rejectFn = reject;
                     failedQueue.push({ resolve, reject });
                 })
                     .then((token) => {
                         originalRequest.headers.Authorization = "Bearer " + token;
                         return api(originalRequest);
                     })
-                    .catch(Promise.reject);
+                    .catch(rejectFn);
             }
 
             isRefreshing = true;
@@ -159,7 +168,7 @@ apiUpload.interceptors.response.use(
 
                 return api(originalRequest);
             } catch (err) {
-                processQueue(err, null);
+                processQueue(err as Error, null);
                 isRefreshing = false;
 
                 authStore.logout();

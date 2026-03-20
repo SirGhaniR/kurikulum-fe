@@ -9,11 +9,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { User } from "@/types";
+import { useLogout } from "@/Hooks/useLogout";
 
 export default function Sidebar(
     { user }: { user: User }
 ) {
-    // const { mutate: logout, isPending } = useLogout();
+    const { mutate: logout, isPending } = useLogout();
     const location = usePathname();
     const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
 
@@ -66,8 +67,8 @@ export default function Sidebar(
                 ))}
 
                 <button
-                    // disabled={isPending}
-                    // onClick={() => logout()}
+                    disabled={isPending}
+                    onClick={() => logout()}
                     className="flex items-center gap-3 px-3 py-2 rounded-md transition bg-red-500 hover:bg-red-600 w-full mt-4"
                 >
                     <LogOut size={16} />

@@ -1,5 +1,52 @@
 import { ReactNode } from "react";
 
+export interface OptionValue {
+    id: number;
+    label: string;
+    option_label: string;
+}
+
+export interface Question {
+    id: number;
+    order_index: number;
+    answered: boolean;
+    question_text: string;
+    daily_test_id: number;
+    question_type: string;
+    options?: OptionValue[]
+}
+
+export interface ChoiceOption {
+    id: string | number;
+    label: string; // A, B, C, D, dst
+    content: string; // HTML dari Jodit
+}
+
+export interface QuestionChoiceProps {
+    options: ChoiceOption[];
+    value?: string | number;
+    onChange: (value: string | number) => void;
+}
+
+export interface StudentItem {
+    id: number;
+    student: {
+        nisn: string;
+        nis: string;
+        class_room: {
+            name: string
+        };
+    }
+    name: string;
+}
+
+export interface StudentTableProps {
+    list: StudentItem[];
+    onEdit: (item: StudentItem) => void;
+    onDelete: (id: number) => void;
+}
+
+
 export interface CPtypeProps {
     id?: number;
     code?: string;
@@ -299,7 +346,7 @@ export interface DailyDetailExamProps {
 }
 
 export interface DailyExamListProps {
-    id: number | string;
+    id?: number | string;
     status?: string;
     subject_id: number;
     title: string;
