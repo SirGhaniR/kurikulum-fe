@@ -1,11 +1,12 @@
 import React, { useMemo, useRef, useState } from "react";
-import JoditEditor from "jodit-react";
+// import JoditEditor from "jodit-react";
 
 type BottomSheetProps = {
     open: boolean;
     onClose: () => void;
     onSubmit: (value: string) => void;
     title?: string;
+    value?: string;
 };
 
 const BottomSheetJodit: React.FC<BottomSheetProps> = ({
@@ -13,19 +14,20 @@ const BottomSheetJodit: React.FC<BottomSheetProps> = ({
     onClose,
     onSubmit,
     title = "Catatan",
+    value,
 }) => {
     // 1. PINDAHKAN SEMUA HOOK KE ATAS
-    const editorRef = useRef(null);
-    const [content, setContent] = useState("");
+    // const editorRef = useRef(null);
+    const [content, setContent] = useState(value ?? "");
 
     // Pindahkan useMemo ke sini agar selalu dieksekusi di setiap render
-    const config = useMemo(() => ({
-        readonly: false,
-        height: 300,
-        placeholder: `Tulis ${title} di sini...`,
-        // Tambahkan opsi ini untuk stabilitas
-        useWorker: false,
-    }), [title]);
+    // const config = useMemo(() => ({
+    //     readonly: false,
+    //     height: 300,
+    //     placeholder: `Tulis ${title} di sini...`,
+    //     // Tambahkan opsi ini untuk stabilitas
+    //     useWorker: false,
+    // }), [title]);
 
     // 2. LOGIKA KONDISIONAL SETELAH HOOK
     if (!open) return null;
@@ -46,12 +48,14 @@ const BottomSheetJodit: React.FC<BottomSheetProps> = ({
                 </div>
 
                 <div className="p-4 max-h-[70vh] overflow-y-auto">
-                    <JoditEditor
-                        ref={editorRef}
+                    <textarea
+                        className="w-full"
+                        cols={10}
+                        // ref={editorRef}
                         value={content}
                         // Gunakan onBlur untuk menghindari looping hit blob saat mengetik
-                        onBlur={(newContent) => setContent(newContent)}
-                        config={config}
+                        onChange={(newContent) => setContent(newContent.target.value)}
+                    // config={config}
                     />
                 </div>
 

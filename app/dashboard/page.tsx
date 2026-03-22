@@ -14,8 +14,6 @@ const Dashboard = () => {
         return <Loader className="animate-spin" />;
     }
 
-    console.log(user)
-
     return user?.role[0]?.name === "teacher" || user?.role[0]?.name === "curricullum" ? (
         <PrivateRoute>
             <AdminLayout>

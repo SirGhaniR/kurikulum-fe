@@ -34,6 +34,7 @@ const TeacherView = ({
 
     const submitPlay = (value: number) => mutate(value)
 
+    const finishExam = (id: number) => endExam(id)
 
     return (
         <div className="mb-6">
@@ -84,7 +85,13 @@ const TeacherView = ({
                                         setShowParticipantList(!showParticipanList);
                                     }
                                 }}
-                                finishExam={() => { }}
+                                finishExam={() => {
+                                    const examId = exam?.id;
+                                    if (examId !== undefined) {
+                                        const numericId = typeof examId === 'string' ? parseInt(examId, 10) : examId;
+                                        finishExam(numericId);
+                                    }
+                                }}
                             />)
                         }
                     </div>

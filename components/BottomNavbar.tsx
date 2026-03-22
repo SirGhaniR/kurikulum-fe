@@ -21,11 +21,11 @@ const navItems: NavItem[] = [
     },
 ];
 
-export default function BottomNavbar() {
-    const router = useRouter()
-
-    const refreshPage = () => router.refresh()
-
+export default function BottomNavbar({
+    refetch
+}: {
+    refetch: () => void;
+}) {
     return (
         <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200">
             <ul className="flex justify-around items-center h-14">
@@ -34,7 +34,7 @@ export default function BottomNavbar() {
                         <button
                             onClick={() => {
                                 if (item?.label === "Refresh") {
-                                    refreshPage()
+                                    refetch()
                                     return
                                 }
                                 if (item?.label === "Logout") {

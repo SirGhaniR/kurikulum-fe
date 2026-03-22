@@ -6,6 +6,7 @@ import { QuestionChoice } from "./QuestionChoice";
 import BottomSheetJodit from "@/components/BottomSheetJodit";
 import QuestionListDrawer from "@/components/QuestionListDrawer";
 import ExamBottomNav from "@/components/ExamBottomNav";
+import { refresh } from 'next/cache'
 
 export const ExamLayout = ({
     questions
@@ -24,7 +25,7 @@ export const ExamLayout = ({
         console.log('next step if store answer multiple choice')
     }
 
-    const { data } = useRefreshExamToRoom(currentQuestion?.daily_test_id, currentQuestion?.id)
+    const { data, refetch } = useRefreshExamToRoom(currentQuestion?.daily_test_id, currentQuestion?.id)
 
     const { mutate } = useStoreDailyTestQuestionAnswer(handleSubmit)
     const { mutate: storeAnswerMultipleChoice } = useStoreDailyTestQuestionAnswerMultipleChoice(handleSubmitMutipleChice)
@@ -33,16 +34,15 @@ export const ExamLayout = ({
         daily_test_id: currentQuestion?.daily_test_id,
         daily_test_question_id: currentQuestion?.id,
         answer_text: value,
+        token: currentQuestion?.token ?? '',
     })
 
     const submitAnswearMultipleChoice = (value: string) => storeAnswerMultipleChoice({
         daily_test_id: currentQuestion?.daily_test_id,
         daily_test_question_id: currentQuestion?.id,
         selected_option_id: value,
-        token: data?.token ?? '',
+        token: currentQuestion?.token ?? '',
     })
-
-
 
     return (
         <div className="min-h-screen pb-16 bg-slate-50">
@@ -66,19 +66,20 @@ export const ExamLayout = ({
                 }
                 {
                     currentQuestion?.question_type === 'essay' &&
-                    data?.data?.some((d: StudentAnswer) => d?.daily_test_question_id === currentQuestion?.id) &&
+                    data?.data?.some((d: StudentAnswer) => d?.daily_test_question_id == currentQuestion?.id) &&
                     <div
                         className="bg-white rounded shadow p-4"
                         dangerouslySetInnerHTML={{
-                            __html: `${data?.data?.find((d: StudentAnswer) => d?.daily_test_question_id === currentQuestion?.id)?.answer_text ?? ""}`
+                            __html: `${data?.data?.find((d: StudentAnswer) => d?.daily_test_question_id == currentQuestion?.id)?.answer_text ?? ""}`
                         }} />
                 }
                 {
-                    currentQuestion?.question_type === 'multiple_choice' &&
-                    !!currentQuestion?.options && currentQuestion?.options?.length > 0 &&
+                    currentQuestion?.options && currentQuestion.options.length > 0 &&
                     <QuestionChoice
-                        value={data?.data?.find((d: StudentAnswer) => d?.daily_test_question_id === currentQuestion?.id)?.selected_option_id}
-                        options={currentQuestion?.options}
+                        value={data?.data?.find((d: {
+                            daily_test_question_id: number;
+                        }) => d?.daily_test_question_id == currentQuestion?.id)?.selected_option_id}
+                        options={currentQuestion?.options || []}
                         onChange={(value: string | number) => submitAnswearMultipleChoice(String(value))}
                     />
 
@@ -91,6 +92,7 @@ export const ExamLayout = ({
                 onClose={() => setShowAnswerForm(!showAnswerForm)}
                 title="Jawaban"
                 onSubmit={(value) => submitAnswearEssay(value)}
+                value={data?.data?.find((d: StudentAnswer) => d?.daily_test_question_id == currentQuestion?.id)?.answer_text ?? ""}
             />
 
             <QuestionListDrawer
@@ -115,7 +117,7 @@ export const ExamLayout = ({
                         Math.min(i + 1, questions.length - 1)
                     )
                 }
-                onRefresh={() => window.location.reload()}
+                onRefresh={() => refetch()}
                 onOpenList={() => setOpenList(true)}
             />
         </div>)

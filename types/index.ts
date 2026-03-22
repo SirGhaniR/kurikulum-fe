@@ -13,7 +13,8 @@ export interface Question {
     question_text: string;
     daily_test_id: number;
     question_type: string;
-    options?: OptionValue[]
+    options?: OptionValue[];
+    token?: string;
 }
 
 export interface ChoiceOption {
@@ -179,8 +180,15 @@ export interface SubjectClassAssign {
 
 interface ListQuestion {
     id: number;
-    question: string;
+    question_text: string;
     type: string;
+    options?: {
+        id: number;
+        option: string;
+        label: string;
+        option_label: string;
+        is_correct: string;
+    }[];
 }
 
 export interface DailyExamDataType {
@@ -250,14 +258,14 @@ export interface RoleType {
     name: string;
 }
 
-export type SuccessCallback = (data: any) => void;
+export type SuccessCallback = (data: unknown) => void;
 
 export interface ModalProps {
     isOpen: boolean;
     onClose: () => void;
     title: string;
     children: ReactNode;
-    actionForm?: Function;
+    actionForm?: void | (() => void);
     className?: string
 }
 

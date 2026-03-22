@@ -33,7 +33,7 @@ export default function ExamBottomNav({
                 </button>
 
                 <button
-                    onClick={onRefresh}
+                    onClick={() => onRefresh()}
                     className="flex flex-col items-center text-xs text-slate-600"
                 >
                     <RefreshCw size={20} />

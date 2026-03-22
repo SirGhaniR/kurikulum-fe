@@ -11,11 +11,12 @@ export const QuestionChoice = ({
     value?: string | number;
     onChange: (value: string | number) => void;
 }) => {
+
     return (
         <div className="mt-4">
             <div className="space-y-3">
-                {options.map((option) => {
-                    const isSelected = value === option.id;
+                {options?.map((option) => {
+                    const isSelected = value == option.id;
 
                     return (
                         <button

@@ -8,6 +8,7 @@ import CardExamStudent from '@/components/CardExamStudent'
 import { useRouter } from 'next/navigation'
 import { Ban } from 'lucide-react'
 import BottomNavbar from '@/components/BottomNavbar'
+import { fortmatTime } from '@/utils'
 
 const StudentView = ({
     user
@@ -17,10 +18,12 @@ const StudentView = ({
     const dailyExamData = dailyExamStore((s) => s?.dailyExamData)
     const resetStore = dailyExamStore.getState();
 
-    const { data } = useFetchListExamForStudent()
+    const { data, refetch } = useFetchListExamForStudent()
 
     const [tokenViewShow, setTokenViewShow] = useState(false)
     const { remainingMs, isExpired } = useExamTimer(dailyExamData?.end_time);
+    const { hours, minutes, seconds } = fortmatTime(remainingMs);
+
     const router = useRouter()
 
     const refreshPage = () => router.refresh()
@@ -41,18 +44,27 @@ const StudentView = ({
                 </span>
                 <button
                     onClick={() => {
-                        refreshPage();
                         resetStore.resetDailyExamData();
+                        window.location.reload();
                     }}
                     className="bg-blue-500 text-white rounded my-4">Kembali</button>
             </div>
         );
     }
-    console.log(`CURRENT QUESTION: ${JSON.stringify(dailyExamData)}`)
-
 
     return (
         <div className='space-y-4'>
+            {
+                dailyExamData?.end_time &&
+                <div className="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded">
+                    <span className="text-sm text-gray-600">Sisa waktu:</span>
+                    <span className="font-mono font-semibold text-lg">
+                        {String(hours).padStart(2, "0")}:
+                        {String(minutes).padStart(2, "0")}:
+                        {String(seconds).padStart(2, "0")}
+                    </span>
+                </div>
+            }
             {
                 dailyExamData?.id === 0 &&
                 <div className="p-2 mb-6">
@@ -67,14 +79,15 @@ const StudentView = ({
             {
                 dailyExamData?.id !== 0 ?
                     <ExamLayout
-                        questions={dailyExamData?.questions?.map(q => ({
+                        questions={dailyExamData?.questions?.map((q) => ({
                             id: q.id,
                             order_index: 0,
                             answered: false,
-                            question_text: q.question,
-                            daily_test_id: 0,
-                            question_type: q.type,
-                            options: []
+                            question_text: q.question_text,
+                            daily_test_id: dailyExamData.id,
+                            token: dailyExamData.token,
+                            question_type: dailyExamData.exam_type,
+                            options: q?.options
                         })) ?? []}
                     /> :
                     tokenViewShow ?
@@ -87,7 +100,9 @@ const StudentView = ({
                             }
 
                             {
-                                data?.data?.length > 0 && data?.data?.map((exam: DailyExamListForStudentProps) => <CardExamStudent
+                                data?.data?.length > 0 && data?.data?.filter((f: {
+                                    status: string;
+                                }) => f.status !== 'completed').map((exam: DailyExamListForStudentProps) => <CardExamStudent
                                     data={exam}
                                     key={exam?.id}
                                     setTokenViewShow={() => setTokenViewShow(!tokenViewShow)}
@@ -97,7 +112,7 @@ const StudentView = ({
             }
 
             {
-                dailyExamData?.id === 0 && <BottomNavbar />
+                dailyExamData?.id === 0 && <BottomNavbar refetch={() => refetch()} />
             }
         </div>
     )
