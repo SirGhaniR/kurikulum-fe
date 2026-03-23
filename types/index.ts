@@ -381,7 +381,13 @@ export interface DailyExamListProps {
     end_time?: string;
     teacher_name?: string;
     daily_test_questions?: {
-        daily_test_question_answear_student?: object;
+        daily_test_question_answear_student?: {
+            id?: number;
+            answer_text?: string;
+            is_correct?: string | number;
+            score?: number;
+            selected_option_id?: number | string;
+        };
         id: number;
         question_text: string;
         question_type: string;
@@ -436,6 +442,18 @@ export interface DailyExamPayload {
     exam_type: string;
     started_at: string;
     ended_at: string;
+}
+
+export interface DailyExamCorrectionPayload {
+    id: number;
+    number_of_question: number;
+    question_text: string;
+    question_type: string;
+    score_weight: number;
+    is_correct: boolean;
+    score: number;
+    answer_text: string;
+    selected_option_id: number | string | null;
 }
 
 export interface DailyExamQuestionPayload {
