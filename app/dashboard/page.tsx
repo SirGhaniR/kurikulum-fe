@@ -6,6 +6,7 @@ import { useAuthStore } from '@/Store/authStore';
 import TeacherView from './TeacherView';
 import StudentView from './StudentView';
 import { Loader } from 'lucide-react';
+import CurriculumView from './CurriculumView';
 
 const Dashboard = () => {
     const { user } = useAuthStore();
@@ -20,6 +21,9 @@ const Dashboard = () => {
                 <div className="min-h-screen bg-slate-50 p-4">
                     {
                         user?.role[0]?.name === "teacher" && <TeacherView user={user} />
+                    }
+                    {
+                        user?.role[0]?.name === "curricullum" && <CurriculumView user={user} />
                     }
                 </div>
             </AdminLayout>

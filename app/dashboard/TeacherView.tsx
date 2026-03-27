@@ -4,6 +4,7 @@ import CardExam from '@/components/CardExam'
 import { useState } from 'react'
 import { ListParticipant } from './ListParticipant'
 import Toast from '@/components/Toast'
+import AcademicCalendar from '@/components/AcademicCalendar'
 
 const TeacherView = ({
     user
@@ -96,6 +97,8 @@ const TeacherView = ({
                         }
                     </div>
             }
+
+            <AcademicCalendar user={user} />
 
         </div>
     )
