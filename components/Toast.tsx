@@ -29,7 +29,7 @@ const Toast: React.FC<ToastProps> = ({ message, onClose, duration = 3000, type =
 
     return (
         <div className="fixed top-5 right-5 z-50 animate-bounce-in">
-            <div className={`flex items-center ${bg} text-white px-4 py-3 rounded-lg shadow-xl min-w-[300px]`}>
+            <div className={`flex items-center ${bg} text-white px-4 py-3 rounded-lg shadow-xl min-w-75`}>
                 <Icon className="w-5 h-5 mr-3" />
                 <p className="flex-1 font-medium">{message}</p>
                 <button

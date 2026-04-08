@@ -40,7 +40,7 @@ export default function Sidebar(
             className={`
             ${!isDesktop && 'hidden'}
             fixed top-0 left-0
-            w-[220px]
+            w-55
             h-screen
             bg-slate-800
             text-white
@@ -49,7 +49,7 @@ export default function Sidebar(
             z-40
         `}
         >
-            <Image src={logo} alt="Logo" className="h-30 w-30 border-2 border-white p-4 rounded mx-auto mb-6" />
+            <Image src={logo} alt="Logo" className="h-16 w-16 border-2 bg-white p-1.5 rounded mx-auto mb-6" />
 
             <nav className="space-y-2 flex-1 overflow-y-auto">
                 {sidebarMenus.map((menu) => (

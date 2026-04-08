@@ -176,7 +176,7 @@ const ListQuestionDailyExam = ({
                     <Plus />
                 </button>
             </div>
-            <div className="mt-4 max-h-[800px] overflow-y-auto rounded">
+            <div className="mt-4 max-h-200 overflow-y-auto rounded">
                 <table className="w-full" >
                     <thead className="bg-slate-100">
                         <tr className="border-b text-left">
@@ -212,7 +212,7 @@ const ListQuestionDailyExam = ({
                             <td colSpan={detailDailyExam?.data?.exam_type === "multiple_choice" ? 4 : 3}>: {detailDailyExam?.data?.teacher?.name}</td>
                         </tr>
                     </thead>
-                    <thead className='top-[220px] bg-slate-100 z-30 shadow'>
+                    <thead className='top-55 bg-slate-100 z-30 shadow'>
                         <tr className='border-b'>
                             <th className='text-left'>No</th>
                             <th className='text-left'>Pertanyaan</th>

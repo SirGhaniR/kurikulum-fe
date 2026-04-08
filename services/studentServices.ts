@@ -13,3 +13,9 @@ export const storeStudent = async (payload: any) => {
 
     return data?.data;
 };
+
+export const updateStudent = async (payload: any) => {
+    const data = await api.put("curricullum/student", payload);
+
+    return data?.data;
+};

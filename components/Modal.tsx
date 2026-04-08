@@ -16,7 +16,7 @@ const Modal: FC<ModalProps> = ({ isOpen, onClose, title, children, actionForm, }
 
     return (
         <div
-            className="fixed p-10 inset-0 z-50 flex items-center justify-center bg-blue-200 bg-opacity-10 transition-opacity duration-300 text-black"
+            className="fixed p-10 inset-0 z-50 flex items-center justify-center bg-black/70 transition-opacity duration-300 text-black"
             onClick={handleBackdropClick}
             aria-modal="true"
             role="dialog"
@@ -24,7 +24,7 @@ const Modal: FC<ModalProps> = ({ isOpen, onClose, title, children, actionForm, }
             <div
                 ref={modalRef}
                 className="
-                relative w-full h-full overflow-y-auto
+                relative h-full overflow-y-auto
                 bg-white rounded-lg shadow-xl max-w-lg w-full m-4 transform transition-all duration-300 scale-100 opacity-100"
                 role="document"
                 onClick={(e) => e.stopPropagation()}
