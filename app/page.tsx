@@ -53,7 +53,7 @@ export default function Home() {
             src={logo}
             alt="Logo"
             loading="eager"
-            className="h-auto w-50 h-50 mx-auto mb-3 p-8" />
+            className="h-auto w-50  mx-auto mb-3 p-8" />
 
 
           {errorMessage && (

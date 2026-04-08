@@ -78,7 +78,7 @@ const StudentTable: React.FC<StudentTableProps> = ({
                             <td className="space-x-2">
                                 <button
                                     onClick={() => handleEdit(item)}
-                                    className="px-2 py-1 bg-blue-500 text-white rounded"
+                                    className="px-2 p-1 bg-blue-500 text-white rounded"
                                 >
                                     Edit
                                 </button>

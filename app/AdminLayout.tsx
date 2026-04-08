@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: Readonly<{
 
             <div
                 className="
-            ml-[220px]
+            ml-55
             flex flex-col
             min-h-screen
         "
