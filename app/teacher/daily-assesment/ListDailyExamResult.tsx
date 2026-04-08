@@ -23,7 +23,21 @@ const ListDailyExamResult = () => {
                     back={() => setShoeStudentCorrection(!showStudentCorrection)}
                 /> :
 
-
+                <>
+                <div className="flex justify-end gap-2 mb-3">
+                    <button
+                        onClick={() => {}}
+                        className="flex items-center gap-1 px-3 py-2 rounded bg-blue-500 text-white text-sm hover:bg-blue-600"
+                    >
+                        Import
+                    </button>
+                    <button
+                        onClick={() => {}}
+                        className="flex items-center gap-1 px-3 py-2 rounded bg-green-600 text-white text-sm hover:bg-green-700"
+                    >
+                        Export
+                    </button>
+                </div>
                 <table className="w-full p-4" >
                     <thead className="bg-slate-100">
                         <tr className="border-b text-center">
@@ -82,6 +96,7 @@ const ListDailyExamResult = () => {
                             ))}
                     </tbody>
                 </table>
+                </>
         }
     </div>)
 
