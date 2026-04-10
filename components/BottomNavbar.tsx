@@ -1,5 +1,6 @@
 import { Home, LogOut, RefreshCcw } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useLogout } from "../Hooks/useLogout";
 
 type NavItem = {
     label: string;
@@ -26,6 +27,7 @@ export default function BottomNavbar({
 }: {
     refetch: () => void;
 }) {
+    const { mutate: logout } = useLogout();
     return (
         <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200">
             <ul className="flex justify-around items-center h-14">
@@ -38,7 +40,7 @@ export default function BottomNavbar({
                                     return
                                 }
                                 if (item?.label === "Logout") {
-                                    console.log(`Logout`)
+                                    logout()
                                     return
                                 }
                             }}
